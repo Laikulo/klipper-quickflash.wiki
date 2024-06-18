@@ -27,6 +27,37 @@ The moron v0 is a test rig for KQF, intended to represent the various types of d
 * Requesting bootloader entry via USB (w/ and w/o katapult)
 * Requesting bootloader entry via Serial (w/ katapult)
 
+# Block Diagram
+
+```mermaid
+graph LR;
+  pi[Raspberry Pi 4]
+  hub[USB Hub]
+  stamp[stamp\nrp2040-zero]
+  canstamp[canstamp\nrp2040-zero]
+  katastamp[katastamp\nrp2040-zero]
+  katacanstamp[katacanstamp\nrp2040-zero]
+  cyd[CYD-Klipper]
+ 
+
+  pi ---|USB| hub;
+  pi ---|TTL UART+Power| serialstamp;
+  pi ---|Power| ebb36;
+  pi ---|Power| sb2040;
+
+  hub -----|USB ACM| stamp;
+  hub -----|USB ACM| katastamp;
+  hub -----|USB CAN| canstamp;
+  hub -----|USB CAN| katacanstamp;
+  hub -----|USB ACM| skre3;
+  hub -----|USB ACM| v0display;
+  hub -----|USB CAN| ucan;
+
+  ucan ---|CAN| ebb36 ---|CAN| sb2040;
+
+  ebb36 ---|Power| cyd;
+```
+
 # MCUs
 |Name|Board|Connectivity|Bootloader|
 |:---|:----|:-----------|:---------|
